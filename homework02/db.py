@@ -1,6 +1,5 @@
 """Creating and filling news table in SQLite database"""
 
-
 import gc
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -16,6 +15,7 @@ session = sessionmaker(bind=engine)
 # pylint: disable=too-few-public-methods
 class News(Base):
     """News table"""
+
     __tablename__ = "news"
     id = Column(Integer, primary_key=True)
     title = Column(String)
@@ -49,7 +49,7 @@ if __name__ == "__main__":
         s.commit()
         print(f"Успешно! Всего новостей в БД: {s.query(News).count()}")
 
-    except Exception as e: # pylint: disable=broad-exception-caught
+    except Exception as e:  # pylint: disable=broad-exception-caught
         s.rollback()
         print(f"Ошибка: {e}")
 
