@@ -1,6 +1,7 @@
 """Creating and filling news table in SQLite database"""
 
 import gc
+
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
@@ -35,19 +36,16 @@ if __name__ == "__main__":
 
     try:
         for news in newslist:
-            exist = s.query(News).filter(News.url == news["link"]).first()
-            if not exist:
-                new = News(
-                    title=news["title"],
-                    author=news["author"],
-                    url=news["link"],
-                    complexity=news["complexity"],
-                    habr_id=news["id"],
-                )
-                s.add(new)
+            new = News(
+                title=news["title"],
+                author=news["author"],
+                url=news["url"],
+                complexity=news["complexity"],
+                habr_id=news["id"],
+            )
+            s.add(new)
 
         s.commit()
-        print(f"Успешно! Всего новостей в БД: {s.query(News).count()}")
 
     except Exception as e:  # pylint: disable=broad-exception-caught
         s.rollback()
