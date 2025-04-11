@@ -22,7 +22,7 @@ def extract_news(parser):
                 "author": author_elem.get_text(strip=True) if author_elem else "-",
                 "complexity": complexity_elem.get_text(strip=True) if complexity_elem else "-",
                 "id": article.get("id"),
-                "link": "https://habr.com"
+                "url": "https://habr.com"
                 + article.find("h2").find("a").get("href"),  # article.select_one('h2 a')['href']
                 "title": title_elem.get_text(strip=True),  # вот тут как будто заголовок будет всегда
             }
