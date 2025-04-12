@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 def extract_news(parser):
     """Extract news from a given web page"""
     news_list = []
-    for article in parser.find_all('article', class_="tm-articles-list__item"):
+    for article in parser.find_all("article", class_="tm-articles-list__item"):
         if article.find("div", class_="tm-article-snippet tm-article-snippet"):
             author_elem = article.find(
                 "a", class_="tm-user-info__username"
