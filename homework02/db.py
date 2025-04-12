@@ -14,7 +14,7 @@ engine = create_engine("sqlite:///news.db")
 session = sessionmaker(bind=engine)
 
 
-class News(Base): # type: ignore[misc]
+class News(Base):  # type: ignore[misc]
     """News table"""
 
     __tablename__ = "news"
