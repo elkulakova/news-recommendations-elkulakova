@@ -1,6 +1,7 @@
 """scraputils module: scraping news and moving to the next pages"""
 
-import requests
+# type: ignore[import-untyped]
+import requests  # type: ignore
 from bs4 import BeautifulSoup
 
 
