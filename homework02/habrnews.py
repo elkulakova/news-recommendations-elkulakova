@@ -5,8 +5,7 @@ import re
 import ssl
 
 import nltk
-from bottle import (TEMPLATE_PATH, abort, redirect, request, route, run,
-                    template)
+from bottle import TEMPLATE_PATH, abort, redirect, request, route, run, template
 from nltk import word_tokenize
 from nltk.corpus import stopwords
 from pymorphy3 import MorphAnalyzer
