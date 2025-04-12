@@ -7,26 +7,26 @@ from bs4 import BeautifulSoup
 def extract_news(parser):
     """Extract news from a given web page"""
     news_list = []
+    for article in parser.find_all('article', class_="tm-articles-list__item"):
+        if article.find("div", class_="tm-article-snippet tm-article-snippet"):
+            author_elem = article.find(
+                "a", class_="tm-user-info__username"
+            )  # article.select_one('a.tm-user-info__username')
+            complexity_elem = article.find(
+                "span", class_="tm-article-complexity__label"
+            )  # article.selecr_one('span.tm-article-complexity__label')
+            title_elem = article.find("h2").find("a").find("span")  # article.select_one('h2 a span')
 
-    for article in parser.find_all("article", class_="tm-articles-list__item"):
-        author_elem = article.find(
-            "a", class_="tm-user-info__username"
-        )  # article.select_one('a.tm-user-info__username')
-        complexity_elem = article.find(
-            "span", class_="tm-article-complexity__label"
-        )  # article.selecr_one('span.tm-article-complexity__label')
-        title_elem = article.find("h2").find("a").find("span")  # article.select_one('h2 a span')
-
-        news_list.append(
-            {
-                "author": author_elem.get_text(strip=True) if author_elem else "-",
-                "complexity": complexity_elem.get_text(strip=True) if complexity_elem else "-",
-                "id": article.get("id"),
-                "url": "https://habr.com"
-                + article.find("h2").find("a").get("href"),  # article.select_one('h2 a')['href']
-                "title": title_elem.get_text(strip=True),  # вот тут как будто заголовок будет всегда
-            }
-        )
+            news_list.append(
+                {
+                    "author": author_elem.get_text(strip=True) if author_elem else "-",
+                    "complexity": complexity_elem.get_text(strip=True) if complexity_elem else "-",
+                    "id": article.get("id"),
+                    "url": "https://habr.com"
+                    + article.find("h2").find("a").get("href"),  # article.select_one('h2 a')['href']
+                    "title": title_elem.get_text(strip=True),  # вот тут как будто заголовок будет всегда
+                }
+            )
 
     return news_list
 
