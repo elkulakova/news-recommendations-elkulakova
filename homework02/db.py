@@ -15,7 +15,7 @@ session = sessionmaker(bind=engine)
 
 
 # pylint: disable=too-few-public-methods
-class News(Base):
+class News(Base): # type: ignore[misc]
     """News table"""
 
     __tablename__ = "news"
@@ -27,8 +27,6 @@ class News(Base):
     habr_id = Column(String)
     label = Column(String)
 
-
-Base.metadata.create_all(bind=engine)
 
 if __name__ == "__main__":
     newslist = get_news("https://habr.com/ru/articles/", 16)
@@ -55,3 +53,5 @@ if __name__ == "__main__":
     finally:
         s.close()
         gc.collect()
+
+Base.metadata.create_all(bind=engine)
