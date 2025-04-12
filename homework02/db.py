@@ -1,6 +1,7 @@
 """Creating and filling news table in SQLite database"""
 
 import gc
+from typing import Any
 
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.ext.declarative import declarative_base
@@ -8,12 +9,12 @@ from sqlalchemy.orm import sessionmaker
 
 from scraputils import get_news
 
-Base = declarative_base()  # type: ignore
+Base: Any = declarative_base()  # type: ignore[assignment]
 engine = create_engine("sqlite:///news.db")
 session = sessionmaker(bind=engine)
 
 
-class News(Base):  # type: ignore
+class News(Base):  # type: ignore[valid-type,misc]
     """News table"""
 
     __tablename__ = "news"
