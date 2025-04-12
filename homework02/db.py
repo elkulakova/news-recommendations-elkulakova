@@ -14,7 +14,6 @@ engine = create_engine("sqlite:///news.db")
 session = sessionmaker(bind=engine)
 
 
-# pylint: disable=too-few-public-methods
 class News(Base): # type: ignore[misc]
     """News table"""
 
