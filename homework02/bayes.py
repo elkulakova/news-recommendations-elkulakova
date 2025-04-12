@@ -6,7 +6,7 @@ from functools import reduce
 from math import log
 from string import punctuation
 
-from iteration_utilities import flatten
+from itertools import chain
 
 
 class NaiveBayesClassifier:
@@ -49,7 +49,7 @@ class NaiveBayesClassifier:
                         c_n.extend(text)
                 words_per_class[c] = Counter(c_n)
             # количество каждого слова в корпусе в целом
-            words = Counter(list(flatten(x_clear)))
+            words = Counter(list(chain.from_iterable(x_clear)))
             # создаем словарь, в котором каждому слову соответствует словарь с вероятностями слова в классе определенном
             d = len(words.keys())
             for w in words.keys():
@@ -61,7 +61,7 @@ class NaiveBayesClassifier:
                     par_dict[c] = prob
                 self.words_params[w] = par_dict
         else:
-            ngrams = list(flatten(x_train.values()))
+            ngrams = list(chain.from_iterable(x_train.values()))
             unique_ngrams = set(ngrams)
             ngrams_params = reduce(lambda x, y: {**x, **y}, x_train.values())
 
@@ -96,7 +96,7 @@ class NaiveBayesClassifier:
         # почистим от пунктуации + в нижний регистр
         if isinstance(x_test, list):
             x_clear = self.preprocess(x_test)
-            tfidf = {x: 1 for x in list(flatten(x_clear))}
+            tfidf = {x: 1 for x in list(chain.from_iterable(x_clear))}
         else:
             x_clear = x_test.values()
             tfidf = reduce(lambda x, y: {**x, **y}, x_test.values())
