@@ -2,6 +2,7 @@
 
 import re
 
+import nltk
 from bottle import abort, redirect, request, route, run, template
 from nltk import word_tokenize
 from nltk.corpus import stopwords
@@ -72,6 +73,8 @@ def classify_news():
     if not train_set:
         s.close()
         raise ValueError("Нет размеченных данных для обучения")
+
+    nltk.download("punkt_tab")
 
     # этап чистки
     def prepare_text(data):
