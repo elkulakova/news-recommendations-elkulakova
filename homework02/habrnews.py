@@ -1,11 +1,8 @@
 """Creating news page and referred functions"""
 
-import os
 import re
-import ssl
 
-import nltk
-from bottle import TEMPLATE_PATH, abort, redirect, request, route, run, template
+from bottle import abort, redirect, request, route, run, template
 from nltk import word_tokenize
 from nltk.corpus import stopwords
 from pymorphy3 import MorphAnalyzer
@@ -14,17 +11,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from bayes import NaiveBayesClassifier
 from db import News, session
 from scraputils import get_news
-
-TEMPLATE_PATH.insert(0, os.path.dirname(__file__))
-try:
-    _create_unverified_https_context = ssl._create_unverified_context
-except AttributeError:
-    pass
-else:
-    ssl._create_default_https_context = _create_unverified_https_context
-
-nltk.download("punkt_tab")
-nltk.download("stopwords")
 
 
 @route("/news")
@@ -118,7 +104,7 @@ def classify_news():
     y_train = [elem.label for elem in train_set]
     x_test = prepare_text([elem.title for elem in test_set])
 
-    # делаем предсказания только по заголовкам и векторизируем
+    # делаем предсказания только по заголовкам и векторизуем
     try:
         # векторизация
         vectorizer = TfidfVectorizer(ngram_range=(1, 3))
@@ -181,11 +167,11 @@ def classify_news():
 def recommendations():
     """fetching recommendations feed"""
     try:
-        s = session()
-        if s.query(News).filter(News.label == None).all():
+        with session() as s:
+            if not s.query(News).filter(News.label == None).all():
+                return template("news_recommendations", rows=[])
             classified_news = classify_news()
             return template("news_recommendations", rows=classified_news)
-        s.close()
 
     except Exception as e:
         print(f"Ошибка в recommendations: {str(e)}")

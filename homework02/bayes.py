@@ -3,10 +3,9 @@
 import re
 from collections import Counter
 from functools import reduce
+from itertools import chain
 from math import log
 from string import punctuation
-
-from itertools import chain
 
 
 class NaiveBayesClassifier:
@@ -86,7 +85,7 @@ class NaiveBayesClassifier:
                     n_ic = ngrams_per_class[c][n]  # сколько раз н-грамма n встречается в классе
                     n_c = sum(ngrams_per_class[c].values())  # сколько н-грамм в классе (с повторяющимися)
                     prob = (n_ic + self.alpha) / (n_c + self.alpha * d)
-                    par_dict[c] = prob * (1 + n_weight)
+                    par_dict[c] = prob * n_weight
                 self.words_params[n] = par_dict
 
     def predict(self, x_test):
@@ -109,7 +108,7 @@ class NaiveBayesClassifier:
                 y = val
                 for w in title:
                     if w in words:
-                        y += log(words[w][cl]) * (1 + tfidf[w])
+                        y += log(words[w][cl]) * tfidf[w]
                 ys[cl] = y
             preds.append(max(ys, key=ys.get))
         return preds
@@ -121,4 +120,5 @@ class NaiveBayesClassifier:
         for pred, real in zip(predictions, y_test):
             if pred == real:
                 overlap += 1
+
         return overlap / len(y_test)

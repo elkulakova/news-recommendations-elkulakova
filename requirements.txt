@@ -1,7 +1,8 @@
 responses==0.12.1
-requests==2.24.0
+requests==2.32.0
 httpretty==1.0.2
 tqdm==4.52.0
+urllib3==2.2.2
 
 SQLAlchemy~=2.0.40
 boddle~=0.2.9
