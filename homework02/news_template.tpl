@@ -31,6 +31,7 @@
                 <tr>
                     <th colspan="7">
                         <a href="/update_news" class="ui right floated small primary button">Больше новостей!</a>
+                        <a href="/recommendations" class="ui right floated small primary button">Рекомендации *meow*</a>
                     </th>
                 </tr>
             </tfoot>
