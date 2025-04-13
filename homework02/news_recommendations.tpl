@@ -25,15 +25,17 @@
                     <td>{{ row.complexity }}</td>
                     % if row.label == 'good':
                         <td class="positive">
-                            <i class="green check icon"></i>Рекомендуем :*
+                            <span style="font-size: 1.2em;">🐱💚</span> Рекомендуем :*
+                        </td>
                     % elif row.label == 'maybe':
                         <td class="warning">
-                            <i class="yellow star icon"></i>Возможно, Вам будет интересно ;)
+                            <span style="font-size: 1.2em;">🧐🌀</span> Возможно, Вам будет интересно ;)
+                        </td>
                     % else:
                         <td class="negative">
-                            <i class="red times icon"></i>Не рекомендуем :(
-                    % end
+                            <span style="font-size: 1.2em;">😭💔</span> Не рекомендуем :(
                         </td>
+                    % end
                 </tr>
                 %end
             </tbody>
