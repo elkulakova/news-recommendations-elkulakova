@@ -47,8 +47,8 @@ def get_news(url, n_pages=1):
     """Collect news from a given web page"""
     news = []
     while n_pages:
-        print("Collecting data from page: {}".format(url))
-        response = requests.get(url)
+        print(f"Collecting data from page: {url}")
+        response = requests.get(url, timeout=10)
         soup = BeautifulSoup(response.text, "html.parser")
         news_list = extract_news(soup)
         next_page = extract_next_page(soup)
