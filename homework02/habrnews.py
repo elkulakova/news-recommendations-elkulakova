@@ -47,10 +47,14 @@ def add_label():
         redirect("/news")
 
 
+offset = 1
+
+
 @route("/update_news")
 def update_news():
     """Updating newsfeed"""
-    new_news = get_news("https://habr.com/ru/articles/", 5)
+    global offset
+    new_news = get_news(f"https://habr.com/ru/articles/page{offset}", 5)
     s = session()
     for news in new_news:
         existing = s.query(News).filter(News.author == news["author"], News.title == news["title"]).first()
@@ -59,6 +63,7 @@ def update_news():
             s.add(news)
             s.commit()
     s.close()
+    offset += 5
     if __name__ == "__main__":
         redirect("/news")
 
@@ -150,10 +155,8 @@ def classify_news():
 
         for label, news in zip(result_labels, test_set):
             news.label = label
-        s.commit()
 
         ordered_news = sorted(test_set, key=lambda x: {"good": 2, "maybe": 1, "never": 0}.get(x.label, 0), reverse=True)
-        s.close()
         return ordered_news
 
     except Exception as e:
